@@ -1,0 +1,14 @@
+# Pasting is refused; the user pastes by hand.
+[sim]
+paste = "blocked"
+[[step]]
+do = "press"
+[[step]]
+after = 0.3
+say = "en-1"
+[[step]]
+after_speech = 0.3
+do = "release"
+[[step]]
+after = 3.0
+do = "paste_by_hand"

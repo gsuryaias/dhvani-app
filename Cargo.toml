@@ -1,0 +1,88 @@
+# Every dependency is declared here with its version. Features are chosen per crate.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# Still a dependency, but not ours to format or lint.
+exclude = ["vendor/tinyasr"]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.92" # tao and tray-icon need it
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+dhvani-core = { path = "crates/core" }
+dhvani-asr = { path = "crates/asr" }
+dhvani-audio = { path = "crates/audio" }
+dhvani-platform = { path = "crates/platform" }
+tinyasr = { path = "vendor/tinyasr" }
+
+# app
+tao = { version = "0.38.0", default-features = false, features = ["rwh_06"] }
+tray-icon = { version = "0.29.0", default-features = false } # re-exports muda as tray_icon::menu
+global-hotkey = "0.11.0"
+# sound
+cpal = "0.18.2"
+rubato = "5.1.1"
+audioadapter-buffers = "5.2.0"
+rtrb = "0.4.1"
+hound = "3.5.1"
+# data
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+toml = "1.2.3"
+directories = "6.0.0"
+ureq = { version = "3.6.1", default-features = false, features = ["native-tls-no-default"] }
+sha2 = "0.11.3"
+flate2 = "1.1.11"
+tempfile = "3.27.0"
+unicode-normalization = "0.1.26" # only for scoring, in the developer tool
+# errors, logs, command line
+thiserror = "2.0.24"
+anyhow = "1.0.105"
+tracing = "0.1.45"
+tracing-subscriber = "0.3.24"
+clap = { version = "4.6.10", features = ["derive"] }
+proptest = "1.12.0"
+
+# macOS. Leave the default features on: they cost compile time, not app size.
+libc = "0.2"
+objc2 = "0.6.4"
+block2 = "0.6.2"
+dispatch2 = "0.3.1"
+objc2-foundation = "0.3.2"
+objc2-app-kit = "0.3.2"
+objc2-core-foundation = "0.3.2"
+objc2-core-graphics = "0.3.2"
+objc2-core-audio = "0.3.2"
+objc2-application-services = "0.3.2"
+objc2-av-foundation = "0.3.2"
+objc2-service-management = "0.3.2"
+
+# Windows. Not the newest `windows`: cpal and tao need ^0.62, and two versions mean two copies in the app.
+windows = "0.62.2"
+# The point and matrix types Direct2D takes. `windows` already brings it, but does not re-export it.
+windows-numerics = "0.3"
+
+[workspace.lints.cargo]
+# Each crate declares all its planned libraries at once, so some are not used yet.
+unused_dependencies = "allow"
+
+[profile.dev.package.tinyasr]
+opt-level = 3 # otherwise every speech test crawls
+# These three unpack and check the language packs, which is as slow as the engine when unoptimised.
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.flate2]
+opt-level = 3
+[profile.dev.package.miniz_oxide]
+opt-level = 3
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+trim-paths = "all" # or the program names the home folder of whoever built it
+panic = "unwind" # a crash in the engine must become a message, not the end of the app

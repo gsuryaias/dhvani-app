@@ -1,0 +1,14 @@
+# The app quits while a recognition that takes far too long is under way.
+[sim]
+recognize_ms = 25000
+[[step]]
+do = "press"
+[[step]]
+after = 0.2
+say = "en-1"
+[[step]]
+after_speech = 0.2
+do = "release"
+[[step]]
+after = 0.1
+do = "quit"

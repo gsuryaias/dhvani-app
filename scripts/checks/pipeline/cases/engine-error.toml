@@ -1,0 +1,20 @@
+# Recognition fails once; the next dictation works.
+[[step]]
+do = "engine_fails"
+[[step]]
+do = "press"
+[[step]]
+after = 0.2
+say = "en-short"
+[[step]]
+after_speech = 0.2
+do = "release"
+[[step]]
+after = 1.0
+do = "press"
+[[step]]
+after = 0.2
+say = "en-1"
+[[step]]
+after_speech = 0.2
+do = "release"

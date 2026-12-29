@@ -1,0 +1,1 @@
+{"name":"field-offset","vers":"0.3.7","deps":[{"name":"memoffset","req":"^0.9","features":[],"optional":false,"default_features":true,"target":null,"kind":"normal"}],"cksum":"3b0a5cff589680ff103df1735af675a35ebc6c8cf4e380414febcd1d08c7e26a","features":{},"yanked":false,"rust_version":"1.87","pubtime":"2026-12-17T15:00:04Z"}

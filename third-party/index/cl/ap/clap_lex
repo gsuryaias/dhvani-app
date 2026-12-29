@@ -1,0 +1,1 @@
+{"name":"clap_lex","vers":"1.1.2","deps":[{"name":"automod","req":"^1.0.17","features":[],"optional":false,"default_features":true,"target":null,"kind":"dev"}],"cksum":"e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79","features":{},"yanked":false,"rust_version":"1.85","pubtime":"2026-11-16T23:54:38Z"}

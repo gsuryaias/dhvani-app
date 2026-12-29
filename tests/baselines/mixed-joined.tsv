@@ -1,0 +1,10 @@
+# Mixing::ByPause on clips of two languages joined with a pause: the odd-numbered FLEURS dev sentences, on which
+# the cost of a change (mixed/decode.rs) was not chosen. Made with: dhvani-cli mixed joined --check-half --json
+# both: per cent written as the two languages in the order spoken (min). wer: word errors (max). Read speech.
+pair	pause	both_min	wer_max
+en-te	0.8	93.0	14.3
+en-te	0.5	91.3	14.8
+en-hi	0.8	94.7	11.5
+en-hi	0.5	93.0	11.7
+te-hi	0.8	79.7	22.1
+te-hi	0.5	81.3	20.7

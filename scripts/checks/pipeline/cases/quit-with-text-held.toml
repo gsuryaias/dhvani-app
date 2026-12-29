@@ -1,0 +1,17 @@
+# The app quits while a ready text waits for the key to be let go.
+[sim]
+recognize_ms = 500
+[[step]]
+do = "press"
+[[step]]
+after = 0.2
+say = "en-1"
+[[step]]
+after_speech = 0.2
+do = "release"
+[[step]]
+after = 0.1
+do = "press"
+[[step]]
+after = 2.0
+do = "quit"

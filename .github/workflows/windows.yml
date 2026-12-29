@@ -1,0 +1,72 @@
+# The Windows checks on GitHub's computers. Started by hand and by nothing else: it reads the repository, holds
+# no secret and can write nothing back. A run costs minutes of the owner's account.
+#
+# A check that could not run ends with 77 and leaves its job red. That is meant: blocked is not passed.
+name: windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: probe (can the machine do it at all), test or package
+        type: choice
+        options: [probe, test, package]
+        default: probe
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    if: inputs.job == 'probe'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - run: ./scripts/verify-windows.ps1 -Only 10
+
+  test:
+    if: inputs.job == 'test'
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - run: cargo test --locked --workspace
+      - run: cargo test --locked -p dhvani-platform --example drive_windows
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: ./scripts/verify-windows.ps1 -Only 30,40,41,50,51,60
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-pictures
+          path: target/windows-pictures
+          retention-days: 7
+          if-no-files-found: ignore
+
+  package:
+    if: inputs.job == 'package'
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - run: ./scripts/package-windows.ps1
+      - run: ./scripts/verify-windows.ps1 -Only 20,21,60
+      - name: Keep the zip
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-zip
+          path: target/package/Dhvani-*-windows-msvc.zip
+          retention-days: 7
+          if-no-files-found: ignore

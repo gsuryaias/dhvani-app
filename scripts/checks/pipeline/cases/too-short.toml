@@ -1,0 +1,9 @@
+# A tap, with speech going on around it.
+[[step]]
+say = "en-1"
+[[step]]
+after = 0.5
+do = "press"
+[[step]]
+after = 0.15 # too short
+do = "release"

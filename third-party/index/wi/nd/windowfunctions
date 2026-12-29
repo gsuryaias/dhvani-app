@@ -1,0 +1,1 @@
+{"name":"windowfunctions","vers":"0.1.1","deps":[{"name":"num-traits","req":"^0.2","features":[],"optional":false,"default_features":true,"target":null,"kind":"normal"}],"cksum":"90628d739333b7c5d2ee0b70210b97b8cddc38440c682c96fd9e2c24c2db5f3a","features":{},"yanked":false,"rust_version":"1.60","pubtime":"2025-02-21T21:30:51Z"}

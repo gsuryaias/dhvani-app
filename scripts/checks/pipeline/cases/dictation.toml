@@ -1,0 +1,9 @@
+# Hold, speak, let go.
+[[step]]
+do = "press"
+[[step]]
+after = 0.3
+say = "en-1"
+[[step]]
+after_speech = 0.3
+do = "release"

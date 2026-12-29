@@ -1,0 +1,12 @@
+# Esc while the key is held.
+[[step]]
+do = "press"
+[[step]]
+after = 0.2
+say = "en-1"
+[[step]]
+after = 1.5
+do = "esc"
+[[step]]
+after = 0.5
+do = "release"

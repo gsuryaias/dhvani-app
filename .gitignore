@@ -1,0 +1,28 @@
+# build output
+/target/
+**/*.rs.bk
+
+# language packs, recordings and test data: large, private, or not ours to share
+*.tzf
+*.tzf.gz
+*.onnx
+*.onnx.gz
+*.bin
+*.bin.gz
+*.tpar
+*.tpar.gz
+*.wav
+*.aiff
+*.flac
+*.mp3
+*.m4a
+/cache/
+/datasets/
+
+# this computer only
+local.env
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+.DS_Store
+__pycache__/

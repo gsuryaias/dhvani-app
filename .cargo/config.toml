@@ -1,0 +1,4 @@
+[source.third-party]
+local-registry = "third-party"
+[source.crates-io]
+replace-with = "third-party"

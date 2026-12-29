@@ -1,0 +1,30 @@
+# Three dictations close together, and an app that is slow to read a paste. The
+# second is ready while the first is still settling, and the key is down for the
+# third until well after that.
+[sim]
+read_ms = 1400
+[[step]]
+do = "press"
+[[step]]
+after = 0.2
+say = "en-short"
+[[step]]
+after_speech = 0.2
+do = "release"
+[[step]]
+after = 0.1
+do = "press"
+[[step]]
+say = "hi-short"
+[[step]]
+after_speech = 0.2
+do = "release"
+[[step]]
+after = 0.3
+do = "press"
+[[step]]
+after = 0.2
+say = "en-1"
+[[step]]
+after_speech = 0.2
+do = "release"

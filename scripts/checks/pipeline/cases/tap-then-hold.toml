@@ -1,0 +1,15 @@
+# A tap, then an ordinary hold within the double-tap time.
+[[step]]
+do = "press"
+[[step]]
+after = 0.1
+do = "release"
+[[step]]
+after = 0.2
+do = "press"
+[[step]]
+after = 0.2
+say = "en-1"
+[[step]]
+after_speech = 0.3
+do = "release"

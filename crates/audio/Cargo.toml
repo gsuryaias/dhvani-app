@@ -1,0 +1,25 @@
+[package]
+name = "dhvani-audio"
+description = "Microphone, resampling and level meter for Dhvani."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+dhvani-core.workspace = true
+cpal.workspace = true
+rubato.workspace = true
+audioadapter-buffers.workspace = true
+rtrb.workspace = true
+hound.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-core-audio.workspace = true
+objc2-core-foundation.workspace = true

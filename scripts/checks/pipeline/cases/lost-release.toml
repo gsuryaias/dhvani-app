@@ -1,0 +1,11 @@
+# The key goes up and no release arrives. The key state can be read.
+[sim]
+key_state = "readable"
+[[step]]
+do = "press"
+[[step]]
+after = 0.2
+say = "en-1"
+[[step]]
+after_speech = 0.2
+do = "lose_release"

@@ -1,0 +1,8 @@
+# The system refuses the microphone.
+[[step]]
+do = "mic_denied"
+[[step]]
+do = "press"
+[[step]]
+after = 1.0
+do = "release"

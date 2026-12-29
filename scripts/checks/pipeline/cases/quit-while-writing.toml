@@ -1,0 +1,21 @@
+# The app quits while a dictation is being recognised. The key pressed after
+# that means nothing.
+[sim]
+recognize_ms = 1000
+[[step]]
+do = "press"
+[[step]]
+after = 0.2
+say = "en-1"
+[[step]]
+after_speech = 0.2
+do = "release"
+[[step]]
+after = 0.1
+do = "quit"
+[[step]]
+after = 0.2
+do = "press"
+[[step]]
+after = 0.2
+do = "release"

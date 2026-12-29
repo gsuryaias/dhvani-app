@@ -1,0 +1,12 @@
+# The microphone goes away after the words were spoken, with the key still held.
+[[step]]
+do = "press"
+[[step]]
+after = 0.2
+say = "en-1"
+[[step]]
+after = 4.0 # the clip is over
+do = "mic_lost"
+[[step]]
+after = 1.0
+do = "release"

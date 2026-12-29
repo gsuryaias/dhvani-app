@@ -1,0 +1,15 @@
+# Hands-free, and never finished.
+[[step]]
+do = "press"
+[[step]]
+after = 0.1
+do = "release"
+[[step]]
+after = 0.2
+do = "press"
+[[step]]
+after = 0.1
+do = "release"
+[[step]]
+after = 0.2
+say = "en-1"

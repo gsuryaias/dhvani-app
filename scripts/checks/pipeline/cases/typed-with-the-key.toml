@@ -1,0 +1,11 @@
+# Hold and speak. A key is typed 0.8 s after the press; the key is let go 1.4 s after it.
+[[step]]
+do = "press"
+[[step]]
+say = "en-1"
+[[step]]
+after = 0.8
+do = "typed"
+[[step]]
+after = 0.6
+do = "release"

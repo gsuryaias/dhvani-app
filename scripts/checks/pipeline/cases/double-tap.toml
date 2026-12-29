@@ -1,0 +1,21 @@
+# Two taps: hands-free. A later press finishes.
+[[step]]
+do = "press"
+[[step]]
+after = 0.1
+do = "release"
+[[step]]
+after = 0.2
+do = "press"
+[[step]]
+after = 0.1 # second press let go
+do = "release"
+[[step]]
+after = 0.5
+say = "en-1"
+[[step]]
+after_speech = 0.3
+do = "press"
+[[step]]
+after = 0.1
+do = "release"

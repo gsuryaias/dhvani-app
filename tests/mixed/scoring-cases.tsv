@@ -1,0 +1,33 @@
+# Cases scored by hand, before any recording was decoded. A scorer must reproduce them.
+# Columns: name, nukta (keep|strip), reference, output, then: reference words, errors (exact
+# script), errors (any script), English words, English words kept, native words, native errors,
+# insertions.
+#
+# 1. Telugu. Cleaned reference: ఈ | tools | తో | report | పంపండి (toolsతో is split at the script
+#    border). Output: ఈ | టూల్స్ | తో | report | పంపండి. Only టూల్స్ differs: 1 error of 5. Its sound is
+#    "tools" (t l s), so 0 errors any script. English: tools, report; report kept. Native ఈ, తో,
+#    పంపండి, all right.
+telugu-ending	keep	ఈ toolsతో report పంపండి	ఈ టూల్స్ తో report పంపండి.	5	1	0	2	1	3	0	0
+# 2. Hindi. Reference: यह | ज़्यादा | important | file | है. Output: यह | ज्यादा | इंपोर्टेंट | है | है.
+#    ज़्यादा/ज्यादा, important/इंपोर्टेंट and file/है are wrong: 3 of 5. Any script, important matches
+#    by sound: 2. English: important, file, none kept. Native: यह, ज़्यादा, है; ज़्यादा wrong.
+hindi-dot	keep	यह ज़्यादा important file है।	यह ज्यादा इंपोर्टेंट है है.	5	3	2	2	0	3	1	0
+# 3. The same with the dot below removed from both sides: ज्यादा is now right, 2 errors, 1 any
+#    script, and no native error.
+hindi-no-dot	strip	यह ज़्यादा important file है।	यह ज्यादा इंपोर्टेंट है है.	5	2	1	2	0	3	0	0
+# 4. A Telugu ending written inside one Telugu word. Reference: marriage | లను | గురించి |
+#    మాట్లాడదాం. Output: మ్యారేజ్లను | గురించి. Exact: marriage -> మ్యారేజ్లను (sub), లను deleted,
+#    మాట్లాడదాం deleted: 3 of 4. Any script: the one word is marriage + లను, so only మాట్లాడదాం is
+#    missing: 1. Native లను and మాట్లాడదాం wrong: 2.
+telugu-joined	keep	marriageలను గురించి మాట్లాడదాం	మ్యారేజ్లను గురించి	4	3	1	1	0	3	2	0
+# 5. An extra word: 1 insertion in 3 words. English: send, the, file, all kept (one "the" is
+#    matched, the other is the extra).
+insertion	keep	send the file	Send the the file.	3	1	1	3	3	0	0	1
+# 6. Punctuation, initials and a sticking apostrophe are not errors. Reference: us | dont |
+#    stop (U.S. is one word). Output is the same: 0 errors.
+punctuation	keep	U.S. don't stop!	US dont stop...	3	0	0	3	3	0	0	0
+# 7. Nothing written: every word deleted, 3 errors; English report, file missing; native आज
+#    missing.
+empty	keep	आज report file		3	3	3	2	0	1	1	0
+# 8. Short words. బాల ("a girl") is not "bill": two vowels against one. Any script stays 1.
+bill-girl	keep	the bill	the బాల	2	1	1	2	1	0	0	0

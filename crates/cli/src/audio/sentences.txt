@@ -1,0 +1,27 @@
+# The sentences `dhvani-cli record-set` asks the user to read: 6 English, 5 Telugu, 5 Hindi, 4 Telugu with
+# English and 4 Hindi with English. Everyday messages, no names of real people, English words in English letters.
+# One per line: id, a tab, the sentence. The id names the recording, so an id never changes its sentence.
+en-1	Please send the report before five o'clock today.
+en-2	I am running about ten minutes late, so please start without me.
+en-3	Can we move tomorrow's meeting to Thursday afternoon?
+en-4	Thank you for the update, it looks good to me.
+en-5	Could you pick up some milk and vegetables on your way home?
+en-6	Let me know when the new version is ready for testing.
+te-1	రేపు ఉదయం పది గంటలకు కలుద్దాం.
+te-2	నేను ఇంటికి బయలుదేరాను, అరగంటలో చేరుకుంటాను.
+te-3	వచ్చేటప్పుడు కొంచెం పాలు, కూరగాయలు తీసుకురండి.
+te-4	ఈ రోజు నాకు ఒంట్లో బాగాలేదు, అందుకే సెలవు తీసుకుంటున్నాను.
+te-5	పండుగ శుభాకాంక్షలు, ఇంట్లో అందరినీ అడిగానని చెప్పండి.
+hi-1	कल सुबह दस बजे मिलते हैं।
+hi-2	रास्ते में बहुत भीड़ है, मुझे पहुँचने में आधा घंटा लगेगा।
+hi-3	आते समय थोड़ा दूध और सब्ज़ी लेते आना।
+hi-4	आज मेरी तबीयत ठीक नहीं है, इसलिए छुट्टी चाहिए।
+hi-5	त्योहार की बहुत बहुत शुभकामनाएँ, घर में सबको नमस्ते कहना।
+te-en-1	ఈ reportని రేపు send చేస్తాను.
+te-en-2	meeting నాలుగు గంటలకి shift అయింది, link పంపండి.
+te-en-3	నా laptopలో battery అయిపోతోంది, charger తీసుకురండి.
+te-en-4	ఈ weekend plan ఏంటి, movieకి వెళ్దామా?
+hi-en-1	यह report कल सुबह तक send कर देना।
+hi-en-2	meeting चार बजे shift हो गई है, link भेज दो।
+hi-en-3	मेरे laptop की battery खत्म हो रही है, charger लेते आना।
+hi-en-4	इस weekend का क्या plan है, movie देखने चलें?

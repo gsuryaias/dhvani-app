@@ -1,0 +1,44 @@
+# Dhvani's settings. Dhvani writes here what you choose in its menu.
+# What you add by hand stays. A value Dhvani cannot read is ignored, and the usual one is used.
+
+# The languages you speak, by their codes: "en" English, "te" Telugu, "hi" Hindi.
+languages = ["te", "en", "hi"]
+
+# "auto" tells them apart. A code, such as "en", writes everything in that one language.
+forced = "te"
+
+# Hold to talk, tap twice for hands-free. Keys joined by "+", such as "Alt+Shift+Space",
+# or a single one of "RightOption", "RightControl", "Fn".
+# My own note: another app takes the usual keys.
+hotkey = "Ctrl+Alt+Shift+D"
+
+# "auto", or a microphone's id.
+microphone = "auto"
+
+# "off": one language per dictation. "by_pause": a language for each stretch between pauses.
+# "within_sentence": also English words inside a Telugu or Hindi sentence, where supported.
+mixing = "off"
+
+# Names and jargon to favour, such as ["Kalamkari", "Dhvani"].
+dictionary = ["Kalamkari", "Dhvani"]
+
+# Drop "um" and "uh" from English.
+remove_fillers = false
+
+# Put back what you had copied, after pasting.
+restore_clipboard = false
+
+# Start Dhvani when you log in.
+launch_at_login = true
+
+# Not a setting of Dhvani.
+pill_colour = "green"
+
+# Words to write differently from how they are heard, one block each:
+# [[replacements]]
+# from = "git hub"
+# to = "GitHub"
+
+[[replacements]]
+from = "git hub"
+to = "GitHub"

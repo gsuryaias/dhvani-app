@@ -1,0 +1,25 @@
+# Pasting is refused. The user dictates again before pasting the first text by
+# hand, and then pastes once.
+[sim]
+paste = "blocked"
+recognize_ms = 100
+[[step]]
+do = "press"
+[[step]]
+after = 0.2
+say = "en-short"
+[[step]]
+after_speech = 0.2
+do = "release"
+[[step]]
+after = 1.0
+do = "press"
+[[step]]
+after = 0.2
+say = "en-1"
+[[step]]
+after_speech = 0.2
+do = "release"
+[[step]]
+after = 1.0
+do = "paste_by_hand"

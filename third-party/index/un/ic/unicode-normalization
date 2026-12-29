@@ -1,0 +1,1 @@
+{"name":"unicode-normalization","vers":"0.1.26","deps":[{"name":"tinyvec","req":"^1","features":["alloc"],"optional":false,"default_features":true,"target":null,"kind":"normal"}],"cksum":"75cd3fb03d5288b3ba9a1ee103ac7e9cbb59f0b03d64f8ddfcc04dd42758a85d","features":{"default":["std"],"std":[]},"yanked":false,"rust_version":"1.36","pubtime":"2026-10-16T23:28:29Z"}
