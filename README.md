@@ -3,9 +3,6 @@
 Hold one key in any app, speak, and let go: your words are typed where the cursor is. English, Telugu and Hindi to
 start with. The listening and the writing happen on your Mac. Nothing you say is sent anywhere.
 
-**This is a hobby project, not a product.** The engineer in me was remembering my old college days, so I made it out of
-curiosity. It comes as it is: it will make mistakes, and I cannot promise help or new versions.
-
 **This is version 0.3.** Programs have tested it with recorded and computer-made speech. One person dictated with
 versions 0.1 and 0.2 for a short time; nobody has yet with this one, whose key is new. [What changed](CHANGELOG.md). Windows is not ready.
 
@@ -18,6 +15,7 @@ versions 0.1 and 0.2 for a short time; nobody has yet with this one, whose key i
 - [Removing it](#removing-it)
 - [Source and licence](#source-and-licence)
 - [For checks with Claude](#for-checks-with-claude)
+- [Who made this](#who-made-this)
 
 ## Install
 
@@ -235,3 +233,8 @@ scripts/verify.sh quick        # format, lints, tests; the other levels are in A
 `scripts/verify.sh app` types into its own test window, `target/Testpad.app`: add that app too at step 5 above
 ("Let it type for you"). The plan and the state of the work are in [plan/README.md](plan/README.md). Rules for people and agents
 working on it are in [AGENTS.md](AGENTS.md).
+
+## Who made this
+
+**This is a hobby project, not a product.** The engineer in me was remembering my old college days, so I made it out of
+curiosity. It comes as it is: it will make mistakes, and I cannot promise help or new versions.
