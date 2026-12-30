@@ -39,6 +39,13 @@ my $text_kind = qr{(?:\.(?:rs|sh|toml|html|pl|tsv|md|txt|py|plist|h|swift|ps1|ma
     |(?:^|/)(?:LICENSE|\.gitignore|local\.env\.example))$}x;
 my $other_kind = qr{\.(?:png|bloom|icns|ico)$};
 
+# The name the owner chose to show, from the one line that holds it. It may also begin the README's last part.
+my $maker = '';
+if (open my $h, '<', "$root/site/site.toml") {
+    while (<$h>) { $maker = $1, last if /^maker = "([A-Za-z .'-]{1,60})"$/ }
+    close $h;
+}
+
 local $/ = "\0";
 my @names = <STDIN>;
 chomp @names;
@@ -103,8 +110,11 @@ for my $name (@names) {
         print "signing identity: $shown:$n\n"
             if $line =~ /(?:Apple [D]evelopment|Apple [D]istribution|Developer ID (?:Application|Installer)|Mac [D]eveloper): [^"\n]*\([A-Z0-9]{10}\)/
             || $line =~ /(?:SIGN_ID|codesign\b.*(?:--sign|\s-s))[ =:]+["']?[0-9A-Fa-f]{40}\b/;
+        my $rest = $line;
+        $rest =~ s/^maker = "[A-Za-z .'-]{1,60}"$// if $name eq 'site/site.toml';
+        $rest =~ s/^I am \Q$maker\E,// if $maker ne '' && $name eq 'README.md';
         for my $own (@own) {
-            print "$own->[0]: $shown:$n\n" if $line =~ /$own->[1]/i;
+            print "$own->[0]: $shown:$n\n" if $rest =~ /$own->[1]/i;
         }
         next if $binary || $third_party;
         while ($line =~ /([A-Za-z0-9._%+-]+)@((?:[A-Za-z0-9-]+\.)+([A-Za-z]{2,}))\b/g) {

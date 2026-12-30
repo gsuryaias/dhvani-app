@@ -33,6 +33,12 @@ if breaking; then
   printf 'RIFF\0\0\0\0WAVEfmt ' >"$dir/planted/renamed.dat"
   printf 'weights' >"$dir/planted/pack.tzf"
   printf 'by %s\n' "$SCAN_GIT_EMAIL" >"$dir/planted/author.md"
+  # The owner's name may stand in one line of site.toml and begin one of the README's: nowhere else, there or in
+  # another file.
+  SCAN_USER=plantedname
+  printf 'maker = "Some Plantedname"\n' >"$dir/planted/site.toml"
+  printf 'maker = "Some Plantedname"\n# by Some Plantedname\nmaker = "Plantedname" # more\n' >"$dir/site/site.toml"
+  printf 'I am Some Plantedname, and so on.\nby Some Plantedname\nI am Plantedname, too.\n' >"$dir/README.md"
   git -C "$dir" init -q
   # Forced, as a file that .gitignore names can only get in this way.
   git -C "$dir" add -f planted
@@ -43,9 +49,12 @@ if breaking; then
   for want in "e-mail address: planted/mail.md" "home folder path: planted/path.toml" \
     "signing identity: planted/name.txt" "signing identity: planted/hash.txt" \
     "audio file: planted/clip.wav" "audio content: planted/renamed.dat" "model file: planted/pack.tzf" \
-    "git e-mail address of this Mac: planted/author.md"; do
+    "git e-mail address of this Mac: planted/author.md" "account name of this Mac: planted/site.toml:1" \
+    "account name of this Mac: site/site.toml:2" "account name of this Mac: site/site.toml:3" \
+    "account name of this Mac: README.md:2" "account name of this Mac: README.md:3"; do
     grep -q "^$want" <<<"$found" || die "a planted item was missed: $want"
   done
+  ! grep -Eq ": (site/site.toml|README.md):1$" <<<"$found" || die "the name the owner shows counts as private"
 fi
 if [ -n "$found" ]; then
   printf '%s\n' "$found" | head -n 40

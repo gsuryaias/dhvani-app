@@ -1,8 +1,9 @@
 #!/bin/bash
 # The download page says only what is true and asks nothing of anybody: built in every state from a made-up
 # package and judged on what comes out, not on the code that made it. No script, form, frame or cookie, nothing
-# loaded from elsewhere, links to two hosts only, colours that can be read, numbers from the files that decide
-# them, "Draft" while the default key is not the right Option key or no repository is named, nothing private.
+# loaded from elsewhere, links to two hosts and the maker's own pages only, colours that can be read, numbers from
+# the files that decide them, "Draft" while the default key is not the right Option key or no repository is named,
+# nothing private.
 # Prove: fifteen spoils of a copy. Each must be caught by the rule meant for it.
 # timeout: 300
 set -euo pipefail
@@ -86,6 +87,7 @@ windows = config.get("windows", "none")
 approved = config.get("mac_approved", False)
 page_url = config.get("page_url", "")
 maker = config.get("maker", "")
+maker_pages = [config[k] for k in ("maker_linkedin", "maker_instagram", "maker_x") if config.get(k)]
 draft_due = not repo or key != "right"
 
 # ---- the facts, from the files that decide them
@@ -182,7 +184,7 @@ if policy != ["default-src 'none'; style-src 'unsafe-inline'; img-src 'self' dat
 for href in p.links:
     if href.startswith("#"):
         if href[1:] not in p.ids: wrong("place", "no element has the id of " + href)
-    elif not re.match(r"https://(github\.com|apps\.microsoft\.com)/", href):
+    elif not re.match(r"https://(github\.com|apps\.microsoft\.com)/", href) and href not in maker_pages:
         wrong("link", "a link to another host: " + href)
 for tag, a in p.tags:
     for name, value in a.items():
@@ -337,7 +339,10 @@ must("windows", "Get it for Windows", windows == "store")
 must("windows", "On Windows, the right Ctrl key", windows == "store")
 if windows == "store" and config.get("store_url") not in p.links:
     wrong("windows", "no link to the Microsoft Store")
+must("sentence", "I am %s, an" % maker if maker else "IAS officer", bool(maker))
 must("sentence", "Made by %s." % maker if maker else "Made by", bool(maker))
+for address in maker_pages:
+    if address not in p.links: wrong("link", "no link to the maker's own page")
 
 # ---- links that belong to the repository
 base = repo + "/blob/v" + version + "/"
@@ -373,6 +378,8 @@ config() {
   [ "$3" = store ] && store=https://apps.microsoft.com/detail/made-up
   printf 'mac_approved = %s\nwindows = "%s"\nrepo = "%s"\npage_url = "%s"\nstore_url = "%s"\nmaker = "%s"\n' \
     "$2" "$3" "$4" "$5" "$store" "$6" >"$1"
+  [ -z "$6" ] || printf 'maker_linkedin = "%s"\nmaker_instagram = "%s"\nmaker_x = "%s"\n' \
+    https://www.linkedin.com/in/made-up/ https://www.instagram.com/made.up/ https://x.com/made_up >>"$1"
 }
 
 build() { # build <root> <config> <out>: the page as site.py makes it
@@ -589,7 +596,8 @@ from pathlib import Path
 maker = tomllib.loads(Path(sys.argv[1]).read_text()).get("maker", "")
 page = Path(sys.argv[2])
 if maker:
-    page.write_text(page.read_text().replace(" Made by %s." % html.escape(maker), ""))' \
+    text = page.read_text().replace("I am %s," % html.escape(maker), "")
+    page.write_text(text.replace(">%s</a>." % html.escape(maker), ""))' \
   "$root/site/site.toml" "$CHECK_TMP/today/index.html"
 found=$(scan "$CHECK_TMP/today")
 [ -z "$found" ] || problems=$(printf '%s\nprivate: site.toml: %s' "$problems" "$found")

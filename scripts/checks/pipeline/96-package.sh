@@ -6,8 +6,9 @@
 # TinyASR, the libraries as they were published with the hashes of Cargo.lock, an index line for every library and no
 # plans, drawings or notes, and no link to where the drawings were; cargo resolves both systems from it with an empty
 # CARGO_HOME, its README names the Rust it needs, and its zip carries no user or group numbers and no time zone.
-# Neither holds a name of this Mac or of its owner, the sums fit, and both name the same commit. The real project is packaged into a folder of this check's, and what
-# lay in target/package/ lies there afterwards. A helper that mounted the image and is stopped leaves nothing mounted.
+# Neither holds a name of this Mac or of its owner, but for the lines in which the owner shows theirs as the maker, the
+# sums fit, and both name the same commit. The real project is packaged into a folder of this check's, and what lay in
+# target/package/ lies there afterwards. A helper that mounted the image and is stopped leaves nothing mounted.
 # package-mac.sh is first run on small made-up projects with the real bundle-mac.sh, so these tests run where the
 # real package cannot be made: it must obey --out, refuse private files, a kind of file it does not know, a library
 # that is not the published one or not there, a search that does not work, a signature that is not ad hoc and the
@@ -18,8 +19,8 @@
 # named through ".." is refused.
 # Prove: an authority in the signature, the test controls, no hardened runtime, macOS 11 in the property list or the
 # program, plan/, design/, a link into it, .claude/, agent notes, .git, local.env, the home path (in a file, and in a
-# file's attributes), the e-mail, no licence, no list of changes, no TinyASR, a .crate missing or changed, an index line missing, another
-# commit, a README that points to what is gone or names another Rust, a script that cannot be run, a zip with extra
+# file's attributes), the e-mail, the account's name outside the maker's lines, no licence, no list of changes, no
+# TinyASR, a .crate missing or changed, an index line missing, another commit, a README that points to what is gone or names another Rust, a script that cannot be run, a zip with extra
 # fields or with local times, a read-me without "Always", "Move to Trash" or the words on the source, or that asks to
 # eject too soon, a changed byte in the image, a link that goes elsewhere, a fourth file, a signed image, a wrong sum,
 # a script that ignores --out, a helper that does not eject, and package-mac.sh without its clean-up, clearing what
@@ -102,6 +103,27 @@ chmod +x "$stubs/codesign" "$stubs/diskutil" "$stubs/mv"
 
 # ---- what is looked for --------------------------------------------------------------------------------------
 
+# account_lines <name> <file or folder>: the lines that hold the account's name, but for those in which the owner
+# chose to show theirs: the maker's lines of site/site.toml, and in the README the sentence that begins with it and
+# the links to the maker's own pages, each at the start of its line. They are read from this repository's site.toml.
+account_lines() {
+  { /usr/bin/grep -r -a -i -F -H -e "$1" "$2" || true; } |
+    WORD=$1 PLACE=$2 SETTINGS=$DHVANI_ROOT/site/site.toml /usr/bin/perl -ne '
+      BEGIN {
+        open my $h, "<", $ENV{SETTINGS} or die "site.toml: $!";
+        while (<$h>) { $shown{$1} = $2 if /^(maker(?:_[a-z]+)?) = "([^"]+)"$/ }
+      }
+      my $rest = $_;
+      for my $key (keys %shown) {
+        my $value = $shown{$key};
+        my $start = $key eq "maker" ? "I am $value," : "<a href=\"$value\">";
+        $rest = "" if $_ eq "$ENV{PLACE}/site/site.toml:$key = \"$value\"\n";
+        $rest =~ s/^\Q$ENV{PLACE}\E\/README\.md:\Q$start\E//;
+      }
+      $rest =~ s/^\Q$ENV{PLACE}\E//;
+      print $rest if $rest =~ /\Q$ENV{WORD}\E/i;'
+}
+
 # private_problems <what> <file or folder> <e-mail>: the names of this Mac and its owner. Only the fact is
 # printed, never what was found.
 private_problems() {
@@ -109,7 +131,7 @@ private_problems() {
   ! /usr/bin/grep -r -q -a -F -e "$HOME" "$2" || echo "$1 holds the home folder's path"
   [ -z "$3" ] || ! /usr/bin/grep -r -q -a -i -F -e "$3" "$2" || echo "$1 holds the e-mail address"
   value=$(/usr/bin/id -un)
-  [ "${#value}" -lt 5 ] || ! /usr/bin/grep -r -q -a -i -F -e "$value" "$2" || echo "$1 holds the account's name"
+  [ "${#value}" -lt 5 ] || [ -z "$(account_lines "$value" "$2")" ] || echo "$1 holds the account's name"
   for value in "$(/usr/sbin/scutil --get ComputerName 2>/dev/null || true)" \
     "$(/usr/sbin/scutil --get LocalHostName 2>/dev/null || true)"; do
     case $value in "" | Mac | iMac | "MacBook Air" | "MacBook Pro" | "Mac mini" | MacBook-Air | MacBook-Pro) continue ;; esac
@@ -806,6 +828,10 @@ spoil_source "agents' notes" "holds AGENTS.md" ': >"$src/AGENTS.md"'
 spoil_source ".git" "holds a .git" 'mkdir -p "$src/.git"'
 spoil_source "local.env" "holds local.env" ': >"$src/local.env"'
 spoil_source "the home path" "the source holds the home folder" 'printf "%s\n" "$HOME/cache" >"$src/note.txt"'
+spoil_source "the account's name in a file of its own" "the source holds the account's name" \
+  'printf "by %s\n" "$(/usr/bin/id -un)" >"$src/note.txt"'
+spoil_source "the account's name once more in the README" "the source holds the account's name" \
+  'printf "by %s\n" "$(/usr/bin/id -un)" >>"$src/README.md"'
 spoil_source "no TinyASR" "lacks TinyASR" 'rm "$src/vendor/tinyasr/src/lib.rs"'
 spoil_source "design/" "holds design" 'mkdir -p "$src/design" && : >"$src/design/draft.md"'
 spoil_source "a README linking to design/" "links to design/: ./README.md" \

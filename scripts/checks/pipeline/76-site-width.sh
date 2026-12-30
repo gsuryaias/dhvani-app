@@ -46,7 +46,7 @@ export PATH="$CHECK_TMP/bin:$PATH" DHVANI_SITE_STAPLER=$CHECK_TMP/bin/stapler
 
 # The page as site.toml says it today, and the fullest it can be.
 printf 'mac_approved = true\nwindows = "store"\nrepo = "https://github.com/made-up-account/dhvani"\n' >"$CHECK_TMP/full.toml"
-printf 'page_url = ""\nstore_url = "https://apps.microsoft.com/detail/made-up"\nmaker = "Some One"\n' >>"$CHECK_TMP/full.toml"
+printf 'page_url = ""\nstore_url = "https://apps.microsoft.com/detail/made-up"\nmaker = "Some One"\nmaker_linkedin = "https://www.linkedin.com/in/made-up/"\nmaker_instagram = "https://www.instagram.com/made.up/"\nmaker_x = "https://x.com/made_up"\n' >>"$CHECK_TMP/full.toml"
 for page in today full; do
   config=$CHECK_TMP/full.toml
   [ "$page" = full ] || config=$DHVANI_ROOT/site/site.toml

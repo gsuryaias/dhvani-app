@@ -42,7 +42,20 @@ ROOT = Path(__file__).resolve().parent.parent
 TITLE = "Dhvani: say it, and it is typed"
 DESCRIPTION = ("Dhvani writes what you say where your cursor is, in English, Telugu and Hindi. "
                "Your voice stays on your {device}.")
-CONFIG_KEYS = ("mac_approved", "windows", "repo", "page_url", "store_url", "maker")
+# The maker's own pages: the line in site.toml, its name, what the address looks like. Each is shown as a small drawing.
+MAKER_PAGES = (("maker_linkedin", "LinkedIn", r"https://www\.linkedin\.com/in/[A-Za-z0-9-]+/?"),
+               ("maker_x", "X", r"https://x\.com/[A-Za-z0-9_]+"),
+               ("maker_instagram", "Instagram", r"https://www\.instagram\.com/[A-Za-z0-9._]+/?"))
+# X's sign is the path of Simple Icons (CC0). The other two are drawn here.
+MAKER_SIGNS = {
+    "LinkedIn": '<g fill="currentColor"><circle cx="5" cy="4.6" r="2.4"/><path d="M3 9h4v12H3zM9.600 9h3.800v1.700c.7-1.200 2.100-2 3.900-2 '
+                '3.500 0 4.700 2.200 4.700 5.500V21h-4v-6.100c0-1.700-.5-2.800-2.100-2.800-1.600 0-2.300 1.100-2.300 2.900v6h-4z"/></g>',
+    "X": '<path fill="currentColor" d="M18.901 1.153h3.680l-8.040 9.190L24 22.846h-7.406l-5.800-7.584-6.638 7.584H.474l8.600-9.830'
+         'L0 1.154h7.594l5.243 6.932ZM17.610 20.644h2.039L6.486 3.240H4.298Z"/>',
+    "Instagram": '<g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="6"/>'
+                 '<circle cx="12" cy="12" r="4.600"/></g><circle cx="17.500" cy="6.500" r="1.500" fill="currentColor"/>',
+}
+CONFIG_KEYS = ("mac_approved", "windows", "repo", "page_url", "store_url", "maker") + tuple(p[0] for p in MAKER_PAGES)
 # A program that answers `validate <image>` in place of `xcrun stapler`, which asks Apple. For the checks.
 STAPLER = "DHVANI_SITE_STAPLER"
 # What `fn default()` may hold, without spaces, for a Mac to start with the right Option key.
@@ -218,12 +231,13 @@ def read_config(text):
     if unknown:
         raise Refused("site.toml has a line this script does not know: " + ", ".join(unknown))
     config = {"mac_approved": False, "windows": "none", "repo": "", "page_url": "", "store_url": "", "maker": ""}
+    config.update((key, "") for key, _, _ in MAKER_PAGES)
     config.update(given)
     if not isinstance(config["mac_approved"], bool):
         raise Refused("mac_approved is true or false")
     if config["windows"] not in ("none", "testing", "store"):
         raise Refused('windows is "none", "testing" or "store"')
-    for key in ("repo", "page_url", "store_url", "maker"):
+    for key in ("repo", "page_url", "store_url", "maker") + tuple(p[0] for p in MAKER_PAGES):
         if not isinstance(config[key], str) or "\n" in config[key]:
             raise Refused(key + " is one line of text, or empty")
     config["repo"] = config["repo"].rstrip("/")
@@ -235,6 +249,9 @@ def read_config(text):
     if config["store_url"] and not re.fullmatch(r"https://apps\.microsoft\.com/[A-Za-z0-9._~/?=&%-]+",
                                                 config["store_url"]):
         raise Refused("store_url is an address on https://apps.microsoft.com, or empty")
+    for key, where, form in MAKER_PAGES:
+        if config[key] and not (config["maker"] and re.fullmatch(form, config[key])):
+            raise Refused("%s is a person's page on %s, and needs `maker`; or it is empty" % (key, where))
     if config["windows"] == "store" and not config["store_url"]:
         raise Refused('windows = "store" needs store_url')
     return config
@@ -307,6 +324,10 @@ def build(root, package, config_file):
         text[key + "_sum"] = files[key]["sum"]
     values = {key: html.escape(value) for key, value in text.items()}
 
+    own = "".join('<a href="%s" aria-label="%s" title="%s"><svg viewBox="0 0 24 24" width="24" height="24" '
+                  'aria-hidden="true">%s</svg></a>' % (html.escape(config[key]), where, where, MAKER_SIGNS[where])
+                  for key, where, _ in MAKER_PAGES if config[key])
+    values["maker_links"] = '<p class="me">%s</p>' % own if own else ""
     values["og"] = ""
     if config["page_url"]:
         tags = (("og:title", TITLE), ("og:description", DESCRIPTION.format(device=device)),
