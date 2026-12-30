@@ -8,6 +8,7 @@ the owner's decision, each time.
 | `page.html` | The page: layout A, with places to fill in. No script, no form, no font or picture from elsewhere |
 | `site.toml` | What only the owner decides. The only file changed by hand |
 | `card.png` | The picture that chat apps show with a link (a copy of `design/next/site-card.png`) |
+| `icons/` | The three signs under the maker's name in the main README; the page draws its own |
 | `../scripts/site.py` | Fills the page and writes `target/site/` |
 
 ## Making it
@@ -37,7 +38,7 @@ The page says **Draft** at the top while `repo` is empty, or while the default k
 | `windows = "testing"` | A few people are trying the Windows version |
 | `windows = "store"`, `store_url` | It is in the Microsoft Store. An unsigned Windows file never appears on the page |
 | `repo`, `page_url` | The public repository and the page's address |
-| `maker` | The name at the foot, if the owner wants one |
+| `maker`, `maker_linkedin`, `maker_instagram`, `maker_x` | The name, and links to the maker's own pages, if the owner wants them |
 
 ## Before the first time
 

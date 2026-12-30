@@ -14,7 +14,7 @@ versions 0.1 and 0.2 for a short time; nobody has yet with this one, whose key i
 - [When something is wrong](#when-something-is-wrong)
 - [Removing it](#removing-it)
 - [Source and licence](#source-and-licence)
-- [For checks with Claude](#for-checks-with-claude)
+- [Building it](#building-it)
 - [Who made this](#who-made-this)
 
 ## Install
@@ -221,20 +221,21 @@ libraries included. If you give the app to anyone, give them both.
 
 Dhvani is not made by, or connected with, Apple, Microsoft or Telegram.
 
-## For checks with Claude
+## Building it
 
-Nothing here is needed to use Dhvani.
+With Rust 1.101.0 (the version `rust-toolchain.toml` names) and Apple's command line tools,
+`scripts/bundle-mac.sh dhvani` builds `target/Dhvani.app`. macOS before 15 also needs `jq`, which later versions
+bring. The libraries are in `third-party/`, for the Mac and for Windows, so none has to be fetched. To build for
+another system or to change a library, take the four lines for `third-party` out of `.cargo/config.toml`; cargo then
+fetches them.
 
-```bash
-scripts/bundle-mac.sh          # builds target/Dhvani.app (needs Rust and Apple's command line tools)
-scripts/verify.sh quick        # format, lints, tests; the other levels are in AGENTS.md
-```
-
-`scripts/verify.sh app` types into its own test window, `target/Testpad.app`: add that app too at step 5 above
-("Let it type for you"). The plan and the state of the work are in [plan/README.md](plan/README.md). Rules for people and agents
-working on it are in [AGENTS.md](AGENTS.md).
-
+`COMMIT.txt` names the commit this source was made from. It is a commit of the project's own repository,
+which you cannot look up from here.
 ## Who made this
 
-**This is a hobby project, not a product.** The engineer in me was remembering my old college days, so I made it out of
-curiosity. It comes as it is: it will make mistakes, and I cannot promise help or new versions.
+I am GSS Praveenchand, an IAS officer in Andhra Pradesh. The engineer in me was remembering old college days at IIT Patna,
+so I made Dhvani out of curiosity. It is a personal hobby project, so expect some mistakes.
+
+<a href="https://www.linkedin.com/in/praveenchandgss/"><img src="site/icons/linkedin.png" width="36" alt="LinkedIn"></a>
+<a href="https://x.com/gSuryaIAS"><img src="site/icons/x.png" width="36" alt="X"></a>
+<a href="https://www.instagram.com/praveenchandias/"><img src="site/icons/instagram.png" width="36" alt="Instagram"></a>

@@ -16,5 +16,9 @@ page_url = "https://gsuryaias.github.io/dhvani-app"
 # The Windows app's page in the Microsoft Store.
 store_url = ""
 
-# The name at the foot of the page. Empty shows none.
-maker = ""
+# Who made it: the name in the last section and at the foot, and the maker's own pages. Empty shows none. The line `maker` is the one place
+# in this repository where the owner's name may stand (scripts/checks/private-scan.pl).
+maker = "GSS Praveenchand"
+maker_linkedin = "https://www.linkedin.com/in/praveenchandgss/"
+maker_x = "https://x.com/gSuryaIAS"
+maker_instagram = "https://www.instagram.com/praveenchandias/"
